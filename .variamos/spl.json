@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "variamos-project/v1",
+  "status": "ready",
+  "project": {
+    "id": "community-board-descriptor",
+    "name": "Community Board (descriptor)",
+    "description": "Minimal static product line used to test VariaMos repository discovery."
+  },
+  "artifacts": [
+    { "id": "community-board-descriptor.shell", "label": "Shell", "kind": "html-fragment", "version": "1.0.0",
+      "source": { "path": "artifacts/shell.html" }, "requiresCapabilities": ["static-http"] },
+    { "id": "community-board-descriptor.news", "label": "News", "kind": "html-fragment", "version": "1.0.0",
+      "source": { "path": "artifacts/news.html" }, "dependsOn": ["community-board-descriptor.shell"], "requiresCapabilities": ["static-http"] },
+    { "id": "community-board-descriptor.contact", "label": "Contact", "kind": "html-fragment", "version": "1.0.0",
+      "source": { "path": "artifacts/contact.html" }, "dependsOn": ["community-board-descriptor.shell"], "requiresCapabilities": ["static-http"] }
+  ],
+  "profiles": [
+    { "id": "community-board-descriptor.basic", "name": "Basic site", "builderAdapter": "static-site-v1", "testAdapter": "html-validation-v1",
+      "artifactIds": ["community-board-descriptor.shell", "community-board-descriptor.news"], "requiredTargetCapabilities": ["docker", "static-http", "single-container"] },
+    { "id": "community-board-descriptor.complete", "name": "Complete site", "builderAdapter": "static-site-v1", "testAdapter": "html-validation-v1",
+      "artifactIds": ["community-board-descriptor.shell", "community-board-descriptor.news", "community-board-descriptor.contact"], "requiredTargetCapabilities": ["docker", "static-http", "single-container"] }
+  ]
+}
